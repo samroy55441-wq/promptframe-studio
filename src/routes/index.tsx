@@ -183,7 +183,7 @@ function LibraryScroll() {
         <div className="mx-auto mb-10 w-full max-w-6xl px-6">
           <Eyebrow n="05">The library</Eyebrow>
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="font-display text-5xl sm:text-7xl">Steal these <span className="italic text-gradient">prompts.</span></h2>
+            <h2 className="font-display text-5xl sm:text-7xl">Explore <span className="italic text-gradient">prompts.</span></h2>
             <Link to="/library" className="inline-flex items-center gap-2 border-b border-foreground pb-1">See all <ArrowRight className="size-4" /></Link>
           </div>
         </div>

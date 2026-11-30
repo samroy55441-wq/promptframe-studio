@@ -1,24 +1,18 @@
-# PromptFrame Studio
+# PromptLens
 
-Can you build me an website of 8 scrolling pages with beutiful animations , and better and unique ui and ux designs and motions from /motion-skill-by-nicole make everything perfect and better and make an websites for user can upload their images or video and get the exact prompt for that one to use for their purpose lack of issues by commenting on Instagram to get prompts but in this one user can upload their image and get the exact prompt and also some collection of images with prompts no signup needed and also user can create their own collections also make it perfect with better ui and ux designs and everything perfect motions and better ui and ux designs n3ded
+PromptLens turns uploaded images, short videos, and ringtones into detailed recreation prompts. The site includes a copy-ready prompt library and does not require signup.
 
-This project was built with [Lovable](https://lovable.dev).
+## Run locally
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/f192ad28-8589-417d-ba92-c0781f1cdf43).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Use Node.js 22.12 or newer and npm. From the repository root—the folder containing `package.json` and `src/routes/index.tsx`—run:
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm ci
 npm run dev
 ```
+
+Open the local address printed in the terminal. The home page should be titled **PromptLens** and show the image, video, and audio upload experience. If a different site opens, check that the terminal is in this repository's root folder and that the browser address matches the URL printed by this dev server.
+
+## Local AI analysis
+
+The site and sample prompt library run locally without an account. Generating prompts from uploads also requires an AI service key in the local server environment; that private key is intentionally not included in GitHub. Never commit private keys to the repository.

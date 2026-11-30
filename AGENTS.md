@@ -11,3 +11,4 @@
 
 - Media analysis uses a validated no-signup public endpoint, with OpenAI Responses for images/frames and Gemini Chat Completions for audio, because their supported media input types differ.
 - Shared navigation, fonts and notifications are mounted in the root layout so every page has a consistent working shell.
+- Keep `package-lock.json` and `bun.lock` aligned with `package.json`; the project needs reproducible installs with both npm and Bun.
