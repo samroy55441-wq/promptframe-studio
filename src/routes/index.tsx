@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef } from "react";
 import { ArrowRight, MessageCircleOff, Upload, Wand2, Copy, Music2, Zap, Lock, Infinity as Inf } from "lucide-react";
-import { LIBRARY } from "@/lib/library";
+import { LIBRARY, REAL_EXAMPLES } from "@/lib/library";
 import { PromptCard } from "@/components/site/PromptCard";
 import { Studio } from "@/components/site/Studio";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -195,8 +195,8 @@ function LibraryScroll() {
 function HScroll({ x }: { x: MotionValue<string> }) {
   return (
     <motion.div style={{ x }} className="flex gap-6 pl-6">
-      {[...LIBRARY, ...LIBRARY].map((it, i) => (
-        <div key={i} className="w-[300px] shrink-0"><PromptCard item={{ ...it }} index={i} /></div>
+      {REAL_EXAMPLES.map((it, i) => (
+        <div key={it.id} className="w-[300px] shrink-0"><PromptCard item={it} index={i} /></div>
       ))}
     </motion.div>
   );

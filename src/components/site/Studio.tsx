@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { ImageUp, Loader2, RotateCcw, Music2, Video, X } from "lucide-react";
 import { CopyButton } from "./PromptCard";
 import { Button } from "@/components/ui/button";
-import { audioFormat, parsePrompt, streamDelta } from "@/lib/media";
+import { audioFormat, isVideoUploadSizeAllowed, parsePrompt, streamDelta } from "@/lib/media";
 
 function resize(src: CanvasImageSource, w: number, h: number, max: number) {
   if (!w || !h) throw new Error("This file has no readable image.");
@@ -74,7 +74,9 @@ export function Studio() {
     setError("");
     if (!kind) { setError("Please upload an image, video or ringtone (MP3, WAV, M4A, M4R, OGG, AAC, FLAC or WEBM)."); return; }
     if (!file.size) { setError("This file is empty."); return; }
-    if (file.size > (kind === "audio" ? 20 : 100) * 1024 * 1024) { setError(kind === "audio" ? "Ringtones must be 20MB or smaller." : "Images and videos must be 100MB or smaller."); return; }
+    if (kind === "audio" && file.size > 20 * 1024 * 1024) { setError("Ringtones must be 20MB or smaller."); return; }
+    if (kind === "video" && !isVideoUploadSizeAllowed(file.size)) { setError("Videos must be 500MB or smaller."); return; }
+    if (kind === "image" && file.size > 100 * 1024 * 1024) { setError("Images must be 100MB or smaller."); return; }
     const controller = new AbortController();
     active.current = controller;
     setRaw(""); setComplete(false); setLoading(true);
@@ -132,7 +134,8 @@ export function Studio() {
           <div className="mb-6 flex justify-center gap-4 text-primary"><ImageUp className="size-7" /><Video className="size-7" /><Music2 className="size-7 text-accent" /></div>
           <p className="font-display text-4xl italic">Image, video or ringtone</p>
           <Button size="lg" className="mt-6 rounded-full" onClick={() => input.current?.click()}><ImageUp /> Upload a file</Button>
-          <p className="mt-4 text-xs text-muted-foreground">JPG · PNG · WEBP · MP4 · MP3 · WAV · M4R</p>
+          <p className="mt-4 text-xs text-muted-foreground">JPG · PNG · WEBP · MP4 · WEBM · MP3 · WAV · M4R</p>
+          <p className="mt-1 text-xs text-muted-foreground">Images up to 100 MB · videos up to 500 MB · ringtones up to 20 MB</p>
         </div>}
       </div>
       <div className="flex min-h-[420px] min-w-0 flex-col rounded-3xl border border-border bg-card p-6">

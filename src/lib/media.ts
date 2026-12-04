@@ -1,6 +1,11 @@
 import { z } from "zod";
 
 export const audioFormats = ["wav", "mp3", "webm", "m4a", "ogg", "aac", "flac"] as const;
+export const MAX_VIDEO_UPLOAD_BYTES = 500 * 1024 * 1024;
+export function isVideoUploadSizeAllowed(size: number) {
+  return size >= 0 && size <= MAX_VIDEO_UPLOAD_BYTES;
+}
+
 export function audioFormat(file: { type: string; name: string }) {
   const mime: Record<string, typeof audioFormats[number]> = {
     "audio/mpeg": "mp3", "audio/mp3": "mp3", "audio/wav": "wav", "audio/x-wav": "wav",
